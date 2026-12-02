@@ -2,7 +2,7 @@
 
 **98.8% net repair vs stock 22.2% (+76.6 points)** on the scored settings (ROWS=50, PRESET=medium, SEED=12345). 0 clean cells broken, one 1.93 GB local model, 51.2 net repair per GB, 100% local.
 
-**Second seed (SEED=777): 94.1% vs stock 58.8% (+35.3)**, 1 clean cell broken. Card: [`fight-card-seed777.md`](fight-card-seed777.md).
+**Second seed (SEED=777): 94.1% vs stock 58.8% (+35.3)**, 1 clean cell broken. Card: [`fight-card-seed777.md`](fight-card-seed777.md). A live rerun of the scored settings in the video gave 96.3% vs 23.5% (+72.8): small models aren't fully deterministic, so expect a few points of wobble.
 
 ## 1. Fight card
 
@@ -142,7 +142,7 @@ Yes, for local models I run more than once. One gateway, per-key usage, $0 prici
 
 ## 4. Video
 
-VIDEO_LINK
+https://youtu.be/9i0sGtOPkrE (95 s, my screen and my voice. It includes a live rerun on the scored settings: **96.3% vs stock 23.5% (+72.8)**, 0 broken, saved under `runs/20261202T223452162289Z` on my machine.)
 
 ---
 Built with Claude as the coding agent, inside the AGENTS.md fence: only `team.yml`, `prompts/lock-*.md`, `ablations/` and this file changed.
