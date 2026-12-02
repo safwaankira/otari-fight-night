@@ -1,0 +1,72 @@
+name: ablation-no-dedupe
+# Ablation: the team without the dedupe stage.
+stages:
+  - name: vendor
+    type: vote
+    models: [qwen2.5:3b]
+    column: vendor
+    batch: 5
+    prompt: ../prompts/lock-vendor.md
+  - name: amount
+    type: vote
+    models: [qwen2.5:3b]
+    column: amount
+    batch: 5
+    prompt: ../prompts/lock-amount.md
+  - name: category
+    type: vote
+    models: [qwen2.5:3b]
+    column: category
+    batch: 5
+    prompt: ../prompts/lock-category.md
+  - name: date
+    type: vote
+    models: [qwen2.5:3b]
+    column: date
+    batch: 5
+    prompt: ../prompts/lock-date.md
+  # Only messy notes go to a model: curly quotes or doubled inner spaces. Clean notes pass through untouched.
+  - name: notes
+    type: route
+    by: note
+    to:
+      "“monthly”": note
+      "“  monthly”": note
+      "“monthly   ”": note
+      "“\tmonthly”": note
+      "“reimbursable”": note
+      "“  reimbursable”": note
+      "“reimbursable   ”": note
+      "“\treimbursable”": note
+      "“shared with roommate”": note
+      "“  shared with roommate”": note
+      "“shared with roommate   ”": note
+      "“shared  with  roommate”": note
+      "“\tshared with roommate”": note
+      "shared  with  roommate": note
+      "“receipt attached”": note
+      "“  receipt attached”": note
+      "“receipt attached   ”": note
+      "“receipt  attached”": note
+      "“\treceipt attached”": note
+      "receipt  attached": note
+      "“paid by card”": note
+      "“  paid by card”": note
+      "“paid by card   ”": note
+      "“paid  by  card”": note
+      "“\tpaid by card”": note
+      "paid  by  card": note
+      "“auto-pay”": note
+      "“  auto-pay”": note
+      "“auto-pay   ”": note
+      "“\tauto-pay”": note
+      "“gift”": note
+      "“  gift”": note
+      "“gift   ”": note
+      "“\tgift”": note
+  - name: note
+    type: vote
+    models: [qwen2.5:3b]
+    column: note
+    batch: 5
+    prompt: ../prompts/lock-note.md

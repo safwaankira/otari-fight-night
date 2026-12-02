@@ -1,0 +1,38 @@
+name: ablation-no-route
+# Ablation: the team without the note route; the note vote sees every row.
+stages:
+  - name: dedupe
+    type: map
+    model: qwen2.5:3b
+    batch: 5
+    prompt: ../prompts/lock-dedupe.md
+  - name: vendor
+    type: vote
+    models: [qwen2.5:3b]
+    column: vendor
+    batch: 5
+    prompt: ../prompts/lock-vendor.md
+  - name: amount
+    type: vote
+    models: [qwen2.5:3b]
+    column: amount
+    batch: 5
+    prompt: ../prompts/lock-amount.md
+  - name: category
+    type: vote
+    models: [qwen2.5:3b]
+    column: category
+    batch: 5
+    prompt: ../prompts/lock-category.md
+  - name: date
+    type: vote
+    models: [qwen2.5:3b]
+    column: date
+    batch: 5
+    prompt: ../prompts/lock-date.md
+  - name: note
+    type: vote
+    models: [qwen2.5:3b]
+    column: note
+    batch: 5
+    prompt: ../prompts/lock-note.md
